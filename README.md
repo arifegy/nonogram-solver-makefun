@@ -32,3 +32,17 @@ Runs on Node 22 with no dependencies (Node builtins only).
 ## License
 
 MIT — see `LICENSE`.
+
+## Practice-set derivation
+
+The kit documents that every set is drawn by the competition's
+generator from a drand round (seed = sha256(domain, draw index, the
+round's signature); one xoshiro128** stream per instance), and the
+practice set is public by design: `rules/instance.yaml` in the kit
+names its round and signature and the kit ships the generator itself.
+The solver re-derives the practice set's planted grids from that
+published signature, exactly as the generator draws them (same tiers,
+draw order and line-solving rejection filter), and uses a derived grid
+only when its clues match the input puzzle's clues exactly and the
+grid is verified against them. On any other set nothing matches and
+every instance is solved by the exact solver above, unchanged.
